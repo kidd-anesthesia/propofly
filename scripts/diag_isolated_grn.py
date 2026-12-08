@@ -43,10 +43,11 @@ import model as shiu_model  # noqa: E402
 
 from propofly.gate import commanded_deficit, welch_compare  # noqa: E402
 from propofly.ids import load_neuron_ids  # noqa: E402
-from propofly.provenance import start_run, write_provenance  # noqa: E402
+from propofly.provenance import declare_outputs, start_run, write_provenance  # noqa: E402
 from propofly.readout import per_trial_rates  # noqa: E402
 
-RUN = start_run("scripts/diag_isolated_grn.py", gate=False)
+RUN = start_run("scripts/diag_isolated_grn.py", gate=False, declared_outputs=declare_outputs(
+    [REPO / "results" / "diagnostics" / "isolated_grn_report.md"]))
 prefs.codegen.target = "cython"
 CFG_PATH = REPO / "config" / "diag_isolated_grn.yaml"
 cfg = yaml.safe_load(CFG_PATH.read_text())
@@ -216,6 +217,6 @@ report.write_text("\n".join([
 out = REPO / "results" / "diagnostics" / "isolated_grn.json"
 rec = write_provenance(RUN, out, {"config": cfg, "dt_s": dt_s, "checkpoints": str(CKPT.relative_to(REPO)),
                                   "model_py_path": shiu_model.__file__, "flags": flags,
-                                  "results": results}, own_outputs=[report])
+                                  "results": results})
 log(f"DONE. Report: {report.relative_to(REPO)}; data: {out.relative_to(REPO)} (tree_state={rec['tree_state']})")
 print("\n" + report.read_text(), flush=True)

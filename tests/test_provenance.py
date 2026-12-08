@@ -86,17 +86,68 @@ def test_porcelain_paths_keep_leading_dot():
     assert line[3:] == ".gitignore"
 
 
-def test_own_outputs_are_the_only_allowed_changes(monkeypatch, tmp_path):
-    out = prov.REPO / "results" / "baseline" / "gate1_summary.csv"
-    own_dirty = {**CLEAN, "repo_dirty": True, "repo_dirty_files": ["results/baseline/gate1_summary.csv"]}
-    _states(monkeypatch, CLEAN, own_dirty)
-    run = prov.start_run("x", gate=True)
-    rec = prov.write_provenance(run, tmp_path / "p.json", {}, own_outputs=[out])
-    assert rec["tree_state"] == "clean"
+# ---------------------------------------------------------------- declared-output exemption
+CSV = "results/baseline/gate1_summary.csv"
+PNG = "results/baseline/gate1_mn9_per_trial.png"
 
-    other_dirty = {**CLEAN, "repo_dirty": True,
-                   "repo_dirty_files": ["results/baseline/gate1_summary.csv", "src/propofly/gate.py"]}
-    _states(monkeypatch, CLEAN, other_dirty)
-    run = prov.start_run("x", gate=True)
+
+def _dirty(*files):
+    return {**CLEAN, "repo_dirty": True, "repo_dirty_files": list(files)}
+
+
+def test_declared_outputs_are_allowed_at_write(monkeypatch, tmp_path):
+    outs = prov.declare_outputs([prov.REPO / CSV, PNG])
+    _states(monkeypatch, CLEAN, _dirty(CSV, PNG))
+    run = prov.start_run("x", gate=True, declared_outputs=outs)
+    rec = prov.write_provenance(run, tmp_path / "p.json", {})
+    assert rec["tree_state"] == "clean"
+    assert rec["declared_outputs"] == sorted([CSV, PNG])
+    assert rec["declared_outputs_uncommitted_at_write"] == [CSV, PNG]
+
+
+@pytest.mark.parametrize("code_file", ["src/propofly/gate.py", "scripts/gate1.py",
+                                       "external/Drosophila_brain_model/model.py"])
+def test_modified_py_fails_gate_even_when_outputs_exempt(monkeypatch, tmp_path, code_file):
+    """Adam's requirement: a changed .py file fails a gate run, whatever outputs are declared."""
+    outs = prov.declare_outputs([CSV, PNG])
+    # changed during the run -> refused at write time, and no provenance file is written
+    _states(monkeypatch, CLEAN, _dirty(CSV, PNG, code_file))
+    run = prov.start_run("x", gate=True, declared_outputs=outs)
+    with pytest.raises(prov.DirtyTreeError, match=code_file.replace(".", r"\.")):
+        prov.write_provenance(run, tmp_path / "p.json", {})
+    assert not (tmp_path / "p.json").exists()
+    # already changed before the run -> refused at start
+    _states(monkeypatch, _dirty(code_file))
     with pytest.raises(prov.DirtyTreeError):
-        prov.write_provenance(run, tmp_path / "p2.json", {}, own_outputs=[out])
+        prov.start_run("x", gate=True, declared_outputs=outs)
+
+
+def test_undeclared_output_fails_gate(monkeypatch, tmp_path):
+    outs = prov.declare_outputs([CSV])
+    _states(monkeypatch, CLEAN, _dirty(CSV, PNG))       # PNG written but never declared
+    run = prov.start_run("x", gate=True, declared_outputs=outs)
+    with pytest.raises(prov.DirtyTreeError):
+        prov.write_provenance(run, tmp_path / "p.json", {})
+
+
+@pytest.mark.parametrize("bad", ["src/propofly/gate.py", "results/baseline/evil.py",
+                                 "results/baseline/run.sh", "config/baseline.yaml",
+                                 "docs/decisions.md", "CLAUDE.md", "results/baseline/*.csv",
+                                 "results/baseline", "/tmp/out.csv", "results/../src/x.json"])
+def test_code_and_non_results_paths_cannot_be_declared(bad):
+    with pytest.raises(prov.UndeclarableOutputError):
+        prov.declare_outputs([bad])
+
+
+def test_declared_outputs_must_come_from_declare_outputs(monkeypatch):
+    _states(monkeypatch, CLEAN)
+    with pytest.raises(prov.UndeclarableOutputError):
+        prov.start_run("x", gate=True, declared_outputs=["src/propofly/gate.py"])
+    with pytest.raises(prov.UndeclarableOutputError):
+        prov.start_run("x", gate=True, declared_outputs=("src/propofly/gate.py",))
+
+
+def test_write_provenance_takes_no_late_exemptions():
+    """The exemption list is fixed at start_run; there is no way to add to it at write time."""
+    import inspect
+    assert list(inspect.signature(prov.write_provenance).parameters) == ["run", "out_path", "payload"]
