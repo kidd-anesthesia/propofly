@@ -78,3 +78,9 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - **Default n_proc = 3 for all future runs** (`config/compute.yaml`). Reason: memory headroom for perturbation code. Measured ~3.06 GB per worker; 4 workers = 12.25 GB, essentially the whole 12 GiB budget. 3 workers ≈ 9.2 GB leaves ~3 GB of margin if perturbed networks use more memory. The memory rule (floor(12 GiB / measured peak), max 4 cores) still applies as a ceiling.
 - Pipeline header: macOS has no `setsid` command; the launch line now uses perl's `POSIX::setsid` (what was actually run for Phase 4).
 - Exploratory (not a gate run): 100 extra trials at 200 Hz, seeds 20261501–20261600, to see whether our wider MN9 SD (4.92 vs 3.15 Hz) persists. `scripts/explore_mn9_sd.py`, outputs in `results/exploratory/`. Report only.
+
+## 2026-12-08 — 200 Hz MN9 spread gap: known, non-gating discrepancy (Adam)
+- Our MN9 trial-to-trial SD at 200 Hz is wider than the reference's (5.20 Hz over 100 new trials, 5.00 Hz in the Gate 1 run, vs 3.20 Hz; Brown-Forsythe p = 0.009), while the means agree (92.73 / 93.30 vs 93.27 Hz). At 100 Hz ours is narrower (5.28 vs 6.60). Exploratory report: `results/exploratory/mn9_sd_200hz_report.md`.
+- Classified as a **known, non-gating discrepancy**. Gate 1 stands.
+- Our sugar GRN rate matches the reference at 200 Hz (196.63 vs 196.75 Hz, z = −0.20), which argues against the explanation that the reference file was not made at 200 Hz. Remaining candidates: platform / RNG differences (Windows/MSVC vs macOS/Apple clang, numpy version) or chance.
+- **Stage 2 is unaffected:** every dose is normalized to our own k = 1 run with paired seeds, so the reference's spread does not enter any perturbation comparison.
