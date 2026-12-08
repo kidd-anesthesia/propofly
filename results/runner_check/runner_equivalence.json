@@ -1,0 +1,128 @@
+{
+  "script": "scripts/check_runner_equivalence.py",
+  "gate": false,
+  "tree_state": "clean",
+  "declared_outputs": [
+    "results/runner_check/runner_equivalence.json"
+  ],
+  "declared_outputs_uncommitted_at_write": [],
+  "git_at_start": {
+    "repo_commit": "b51a67f4f51f3f7514afbe6f14c5f672e5b4a253",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "b51a67f4f51f3f7514afbe6f14c5f672e5b4a253",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T11:35:12+00:00",
+  "written_at": "2026-12-08T11:36:28+00:00",
+  "wall_time_s": 75.337,
+  "peak_rss_mb": 4004.5,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "question": "fresh-process runner gives identical spikes to the reused-worker runner, same seeds",
+  "exp_plan": "equivcheck_sugarR_100Hz__8a194ba97f",
+  "r_poi_hz": 100,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "all_identical": true,
+  "per_trial": [
+    {
+      "trial": 0,
+      "seed": 20261201,
+      "identical": true,
+      "n_spikes_reused": 9841,
+      "n_spikes_fresh": 9841,
+      "sim_wall_s_reused": 2.7414073750260286,
+      "sim_wall_s_fresh": 26.619824208988575,
+      "process_wall_s_fresh": 27.664984665985685,
+      "peak_rss_mb_reused_worker": 3078.828125,
+      "peak_rss_mb_fresh": 3099.59375
+    },
+    {
+      "trial": 1,
+      "seed": 20261202,
+      "identical": true,
+      "n_spikes_reused": 9821,
+      "n_spikes_fresh": 9821,
+      "sim_wall_s_reused": 18.346781250002095,
+      "sim_wall_s_fresh": 2.742526416986948,
+      "process_wall_s_fresh": 3.718744333018549,
+      "peak_rss_mb_reused_worker": 3863.71875,
+      "peak_rss_mb_fresh": 3058.0625
+    },
+    {
+      "trial": 2,
+      "seed": 20261203,
+      "identical": true,
+      "n_spikes_reused": 10151,
+      "n_spikes_fresh": 10151,
+      "sim_wall_s_reused": 18.21627708399319,
+      "sim_wall_s_fresh": 2.725579291000031,
+      "process_wall_s_fresh": 3.692952792014694,
+      "peak_rss_mb_reused_worker": 4004.484375,
+      "peak_rss_mb_fresh": 3055.59375
+    }
+  ],
+  "reused_worker_pids": [
+    16683
+  ],
+  "reused_total_wall_s": 39.30989854200743,
+  "brian_cache": {
+    "before": {
+      "path": "~/Library/Caches/cython/brian_extensions",
+      "n_files": 11150,
+      "n_so": 5575,
+      "mb": 426.8
+    },
+    "after_fresh": {
+      "path": "~/Library/Caches/cython/brian_extensions",
+      "n_files": 11210,
+      "n_so": 5605,
+      "mb": 429.4
+    },
+    "after_reused": {
+      "path": "~/Library/Caches/cython/brian_extensions",
+      "n_files": 11294,
+      "n_so": 5647,
+      "mb": 432.6
+    }
+  }
+}
