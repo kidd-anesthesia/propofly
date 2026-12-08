@@ -21,7 +21,7 @@ Behavioral endpoints such as loss of righting reflex or immobility carry most of
 | 2. Minimal perturbation | One mechanism (inhibitory gain), one assay (MN9), dose sweep, dose–response fit, half-max (k₅₀) with bootstrap CI | **Go/no-go:** see criteria below |
 | 3. Extensions (if GO) | GABA-only inhibitory gain; excitatory gain reduction; leak/resting-potential perturbation; washout/hysteresis; order of behavioral failure across circuits; v783 replication | — |
 
-**Go/no-go criteria for Stage 2.** GO requires that (i) Gate 1 passed, (ii) all integrity tests pass, (iii) MN9 rate declines with dose and k₅₀ is bracketed by the tested range with an informative confidence interval, and (iv) the inhibitory-gain curve differs from a random-edge control. A flat, non-monotonic or non-specific result is reported as a negative result.
+**Go/no-go criteria for Stage 2** were fixed before any perturbation run and are public in [`docs/stage2_preregistration.md`](docs/stage2_preregistration.md) (git tag `prereg-stage2`). In short: GO requires four validity checks (identity with Gate 1, invariance to neuron ordering, stimulus intact, clean provenance) and three result criteria (MN9 falls to ≤ 0.5 of baseline with a significant negative trend; a precise, bracketed k₅₀; a larger effect than scaling the same number of randomly chosen edges). Failing a result criterion is reported as a negative result; failing a validity check means the run is broken and is not interpreted.
 
 ## Baseline reproduction (Gate 1, passed 2026-12-08)
 
@@ -42,17 +42,25 @@ Runs were produced from a clean, committed tree at commit `23a2b00`; all criteri
 
 ## Perturbation design (Stage 2)
 
-**Mechanism A: inhibitory gain (GABA-A-like, broadly).** Every synapse whose presynaptic neuron is classified as inhibitory has its weight multiplied by k:
+Pre-registered: the authoritative text is [`docs/stage2_preregistration.md`](docs/stage2_preregistration.md) (tag `prereg-stage2`). This section summarizes it; where they differ, the pre-registration wins. **No perturbation results exist yet.**
 
-  w′ᵢⱼ = k · wᵢⱼ for wᵢⱼ < 0; excitatory weights unchanged.
+**Mechanism: inhibitory gain (GABA-A-like, broadly).** Every synapse whose pristine weight is negative (presynaptic GABA or glutamate, per the reference sign rule) has its weight multiplied by k:
 
-- k ∈ {1, 1.25, 1.5, 2, 3, 4, 6, 8}; 30 trials × 1 s per dose
-- In Shiu et al.'s sign convention, "inhibitory" means presynaptic GABA **or glutamate** (glutamate is frequently inhibitory in *Drosophila* via GluCl). Mechanism A is therefore "inhibitory gain" rather than GABA-A potentiation specifically. A GABA-only variant using FlyWire neurotransmitter predictions (Eckstein et al. 2024) is planned as an extension.
-- **Stimulus:** the 21 right-hemisphere sugar gustatory receptor neurons used by Shiu et al., Poisson-driven at 100 Hz. This rate leaves MN9 unsaturated (~67 Hz) at baseline.
-- **Readout:** MN9 mean firing rate per trial (zero-filled), normalized to the k = 1 condition.
-- **Fit:** four-parameter Hill function on log k; k₅₀ with bootstrap 95% CI over trials. k₅₀ is reported only if the tested range brackets it.
+  w′ᵢⱼ = k · wᵢⱼ for pristine wᵢⱼ < 0; excitatory weights unchanged.
 
-**Controls.** k = 1 identity (reproduces baseline); k < 1 direction check (disinhibition); random-edge control (the same number of edges scaled, chosen without regard to sign); stimulus-delivery check (sugar neurons fire at the commanded rate in every condition); neuron-order permutation invariance.
+- In Shiu et al.'s sign convention, "inhibitory" means presynaptic GABA **or glutamate** (glutamate is frequently inhibitory in *Drosophila* via GluCl). The mechanism is therefore "inhibitory gain" rather than GABA-A potentiation specifically. A GABA-only variant using FlyWire neurotransmitter predictions (Eckstein et al. 2024) is a possible later extension.
+- **Doses:** k ∈ {1, 1.25, 1.5, 2, 3, 4, 6, 8}, 100 trials × 1 s per dose. If normalized MN9 at k = 8 is still above 0.5, k = 12 and 16 are added. Three extra doses are then added between the two doses that bracket 0.5, by a fixed rule.
+- **Paired seeds:** trial i uses the same random seed at every dose (the Gate 1 seeds), so doses are compared trial by trial. Trials 0–29 at k = 1 must reproduce Gate 1 exactly.
+- **Stimulus:** the 21 right-hemisphere sugar gustatory receptor neurons used by Shiu et al., Poisson-driven at 100 Hz, which leaves MN9 unsaturated (~68 Hz) at baseline. 200 Hz is exploratory only.
+- **Readout:** MN9 firing rate per trial (zero-filled), normalized to the mean of our own k = 1 run.
+- **Primary estimate, k₅₀:** the dose at which normalized MN9 reaches 0.5 of baseline (an absolute half-max). Estimated from a 4-parameter logistic fit in log k and, as a check, by interpolation between the bracketing doses. 95% CIs come from a paired bootstrap over trials. k₅₀ is reported as "not bracketed" if the tested range does not reach 0.5.
+
+**Controls.**
+- *Identity:* k = 1 through the perturbation code gives spikes bit-identical to Gate 1.
+- *Direction:* k = 0.5 and 0.75 (disinhibition) should not decrease MN9.
+- *Random-edge:* 10 draws, each scaling the same number of edges (5,886,646) chosen without regard to sign, to test whether the effect is specific to inhibition.
+- *Neuron-order permutation:* shuffling the neuron ordering must not change MN9 (k = 1 and k = 4).
+- *Stimulus delivery (criterion V3):* at every dose up to the upper dose bracketing k₅₀ (or every dose, if k₅₀ is not bracketed), the sugar-neuron firing rate must match our own k = 1 rate within 3 standard errors of the difference (Welch). This checks that the perturbation does not silence the input itself. Deviations at higher doses are reported but not fatal.
 
 **Known modeling limitations.** Synapses are current-based (no reversal potentials, so no shunting inhibition). All synapses share one decay time constant, so the prolonged IPSC decay characteristic of GABA-A potentiators is not represented. Neurotransmitter identities, and hence signs, are predicted from EM rather than measured. In this LIF form, changing the membrane time constant also changes effective synaptic gain, which complicates the planned leak perturbation. The reference model's spike reset sets the synaptic conductance g to 0 on every spike, so any pending inhibition (or excitation) a neuron has received is erased when it fires; this may blunt the effect of increased inhibitory gain on neurons that are already firing.
 

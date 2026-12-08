@@ -84,3 +84,8 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - Classified as a **known, non-gating discrepancy**. Gate 1 stands.
 - Our sugar GRN rate matches the reference at 200 Hz (196.63 vs 196.75 Hz, z = −0.20), which argues against the explanation that the reference file was not made at 200 Hz. Remaining candidates: platform / RNG differences (Windows/MSVC vs macOS/Apple clang, numpy version) or chance.
 - **Stage 2 is unaffected:** every dose is normalized to our own k = 1 run with paired seeds, so the reference's spread does not enter any perturbation comparison.
+
+## 2026-12-08 — Stage 2 pre-registration
+- **Stage 2 criteria locked before any perturbation run on the full connectome.** `docs/stage2_preregistration.md` copies the Design, Analysis and Go/no-go sections of `prompts/02_inhibitory_gain_sweep.md` verbatim (checked by script: each section body is an exact substring of the prompt). Written at commit 9a1de80; committed and tagged `prereg-stage2`, tag pushed publicly as evidence of pre-specification.
+- No perturbation code exists yet (`src/propofly/perturb.py` is a docstring only); no perturbed simulation has been run.
+- README "Perturbation design" and `docs/perturbation_design.md` updated to match. The stimulus-delivery check is now criterion V3 (GRN rate at each dose vs our own k = 1 rate, Welch 3 × SE); the older "fires at the commanded rate" wording is removed from the design.
