@@ -2,7 +2,7 @@
 
   1. pilot: 100 Hz, 5 trials, 1 worker (exploratory; measures per-worker peak memory and time;
      determinism check = trial 0 rerun with the same seed)
-  2. n_proc = min(4 performance cores, floor(12 GiB / measured per-worker peak))   (decisions.md rule)
+  2. n_proc = min(config/compute.yaml, 4 performance cores, floor(12 GiB / measured per-worker peak))
      if that is < 1, STOP and write why
   3. full 30-trial runs at 100 and 200 Hz (gate runs, clean committed tree)
   4. Gate 1 evaluation
@@ -12,9 +12,14 @@ Every output path is declared before anything runs (provenance.declare_outputs);
 other file, or a new commit, during the pipeline fails the gate runs. Each finished trial is saved
 at once under results/raw/checkpoints/ (a restart at the same commit resumes from there).
 
-Launch detached (see docs/decisions.md):
-    setsid caffeinate -i nohup conda run --no-capture-output -n propofly \
+Launch detached (macOS has no `setsid` command; perl's POSIX::setsid does the same: the job gets
+its own session, so closing the terminal or Claude session does not stop it):
+    nohup perl -MPOSIX -e 'POSIX::setsid() or die "setsid: $!"; exec @ARGV' \
+        caffeinate -i /opt/homebrew/Caskroom/miniforge/base/bin/conda run --no-capture-output -n propofly \
         python scripts/phase4_pipeline.py > logs/phase4_pipeline.log 2>&1 &
+
+n_proc: since Gate 1 the default is config/compute.yaml (3); the memory rule below is still applied
+as a ceiling, n_proc = min(config, 4 cores, floor(12 GiB / pilot peak)).
 """
 import json
 import math
@@ -55,9 +60,10 @@ def stop(reason, details=""):
     sys.exit(1)
 
 
-def choose_n_proc(peak_mb):
+def choose_n_proc(peak_mb, configured=None):
     by_memory = math.floor(MEMORY_BUDGET_MB / peak_mb)
-    return min(MAX_N_PROC, by_memory), by_memory
+    cap = MAX_N_PROC if configured is None else min(MAX_N_PROC, int(configured))
+    return min(cap, by_memory), by_memory
 
 
 def main():
@@ -95,9 +101,10 @@ def main():
         f"process {[round(s) for s in procs]} s")
 
     # 2. n_proc
-    n_proc, by_memory = choose_n_proc(peak)
+    configured = yaml.safe_load((REPO / "config" / "compute.yaml").read_text())["n_proc"]
+    n_proc, by_memory = choose_n_proc(peak, configured)
     log(f"n_proc rule: floor({MEMORY_BUDGET_MB} MB / {peak:.0f} MB) = {by_memory}; "
-        f"cap {MAX_N_PROC} performance cores -> n_proc = {n_proc}")
+        f"cap {MAX_N_PROC} performance cores; config/compute.yaml n_proc {configured} -> n_proc = {n_proc}")
     if n_proc < 1:
         stop(f"Memory budget cannot fit 1 worker: per-worker peak {peak:.0f} MB > {MEMORY_BUDGET_MB} MB.")
     per_trial_s = max(procs[1:] or procs)
@@ -132,7 +139,7 @@ def main():
              f"total {(time.perf_counter() - t0) / 60:.0f} min.", "",
              f"- Pilot ({PILOT_RATE} Hz, {PILOT_N_RUN} trials, 1 worker): per-worker peak **{peak:.0f} MB**; "
              f"trial 0 rerun identical: {prec['determinism_check']['identical']}.",
-             f"- n_proc = min({MAX_N_PROC}, floor({MEMORY_BUDGET_MB} / {peak:.0f})) = **{n_proc}**.",
+             f"- n_proc = min(config {configured}, {MAX_N_PROC}, floor({MEMORY_BUDGET_MB} / {peak:.0f})) = **{n_proc}**.",
              *[f"- Full {r} Hz: {recs[r]['exp_name']}, {recs[r]['total_wall_s'] / 60:.0f} min, "
                f"peak {recs[r]['max_worker_peak_rss_mb']:.0f} MB, tree {recs[r]['tree_state']}." for r in recs],
              f"- Brian cache: before {cache_before['n_files']} files / {cache_before['mb']} MB, "

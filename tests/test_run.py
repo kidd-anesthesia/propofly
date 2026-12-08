@@ -84,3 +84,11 @@ def test_n_proc_rule():
     assert pipe.choose_n_proc(4000) == (3, 3)
     assert pipe.choose_n_proc(6200) == (1, 1)
     assert pipe.choose_n_proc(13000)[0] == 0          # cannot fit one worker -> pipeline stops
+
+
+def test_default_n_proc_is_3_and_never_exceeds_memory_rule():
+    import yaml
+    assert yaml.safe_load((REPO / "config" / "compute.yaml").read_text())["n_proc"] == 3
+    pipe = _pipeline()
+    assert pipe.choose_n_proc(3063, 3) == (3, 4)
+    assert pipe.choose_n_proc(5000, 3) == (2, 2)      # memory rule still wins when tighter

@@ -1,0 +1,4 @@
+# Compute settings (not model parameters). Decided 2026-12-08, see docs/decisions.md.
+# n_proc = 3 for all runs after Gate 1: leaves headroom under the 12 GiB worker budget
+# (measured ~3.06 GB per worker; 4 workers = 12.25 GB) for perturbation code that may use more memory.
+n_proc: 3

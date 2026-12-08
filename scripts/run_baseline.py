@@ -4,7 +4,8 @@ scripts/phase4_pipeline.py (pilot -> n_proc -> both full runs -> Gate 1); this i
   Pilot (exploratory, never used for the gate):
       conda run -n propofly python scripts/run_baseline.py --rate 100 --n-proc 1 --pilot-n-run 5
   Full (gate run; needs a clean, committed tree; n_run etc. from config/baseline.yaml):
-      conda run -n propofly python scripts/run_baseline.py --rate 100 --n-proc K
+      conda run -n propofly python scripts/run_baseline.py --rate 100
+  --n-proc defaults to config/compute.yaml (3).
 """
 import argparse
 import sys
@@ -43,12 +44,13 @@ def print_record(rec):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--rate", type=int, required=True)
-    ap.add_argument("--n-proc", type=int, required=True)
+    ap.add_argument("--n-proc", type=int, default=None, help="default: config/compute.yaml")
     ap.add_argument("--pilot-n-run", type=int, default=None)
     args = ap.parse_args()
     cfg = yaml.safe_load((REPO / "config" / "baseline.yaml").read_text())
+    n_proc = args.n_proc or yaml.safe_load((REPO / "config" / "compute.yaml").read_text())["n_proc"]
     pilot = args.pilot_n_run is not None
     plan = plan_from_config(cfg, args.rate, args.pilot_n_run)
-    rec = run_experiment(plan, n_proc=args.n_proc, gate=not pilot, script="scripts/run_baseline.py",
+    rec = run_experiment(plan, n_proc=n_proc, gate=not pilot, script="scripts/run_baseline.py",
                          declared_outputs=declare_outputs([plan["prov_path"]]), determinism_check=pilot)
     print_record(rec)

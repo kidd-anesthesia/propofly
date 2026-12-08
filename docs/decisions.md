@@ -73,3 +73,8 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - Pilot (100 Hz, 5 trials, 1 worker): per-worker peak 3,063 MB; trial 0 rerun identical. n_proc = min(4, floor(12,288 / 3,063)) = 4 for these runs.
 - Observation, not a criterion: MN9 trial SD at 200 Hz is 4.92 Hz (ours) vs 3.15 Hz (reference); at 100 Hz 5.28 vs 6.60.
 - Outputs: `results/baseline/gate1_report.md`, `gate1_summary.csv`, `gate1_mn9_per_trial.png`, `gate1.provenance.json`, both run provenance files, `phase4_pipeline_report.md`; pilot in `results/pilot/`. Raw spikes in `results/raw/` (gitignored; sha256 in provenance).
+
+## 2026-12-08 — After Gate 1 (Adam)
+- **Default n_proc = 3 for all future runs** (`config/compute.yaml`). Reason: memory headroom for perturbation code. Measured ~3.06 GB per worker; 4 workers = 12.25 GB, essentially the whole 12 GiB budget. 3 workers ≈ 9.2 GB leaves ~3 GB of margin if perturbed networks use more memory. The memory rule (floor(12 GiB / measured peak), max 4 cores) still applies as a ceiling.
+- Pipeline header: macOS has no `setsid` command; the launch line now uses perl's `POSIX::setsid` (what was actually run for Phase 4).
+- Exploratory (not a gate run): 100 extra trials at 200 Hz, seeds 20261501–20261600, to see whether our wider MN9 SD (4.92 vs 3.15 Hz) persists. `scripts/explore_mn9_sd.py`, outputs in `results/exploratory/`. Report only.
