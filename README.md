@@ -1,6 +1,6 @@
 # Propofly: anesthetic-like perturbations of a whole-brain *Drosophila* spiking model
 
-> **Status: pre-results.** This repository contains a study plan and baseline-reproduction code. **No perturbation findings are reported yet.** Any citation of this repository before a tagged results release refers to the plan only.
+> **Status: Baseline reproduction complete (Gate 1 passed, 2026-12-08, commit `4eb0f6d`, tag `gate1-pass`); perturbation results pending.** **No perturbation findings are reported yet.** Any citation of this repository before a tagged results release refers to the plan and the baseline reproduction only.
 
 ## What this is
 An analysis layer on top of the leaky integrate-and-fire (LIF) model of the adult *Drosophila* brain by Shiu et al. (2024), built from the FlyWire connectome. We apply perturbations that mimic broad classes of anesthetic mechanism and measure the effect on a behavioral readout: firing of the proboscis motor neuron MN9 in response to sugar-sensing neuron activation.
@@ -22,6 +22,23 @@ Behavioral endpoints such as loss of righting reflex or immobility carry most of
 | 3. Extensions (if GO) | GABA-only inhibitory gain; excitatory gain reduction; leak/resting-potential perturbation; washout/hysteresis; order of behavioral failure across circuits; v783 replication | — |
 
 **Go/no-go criteria for Stage 2.** GO requires that (i) Gate 1 passed, (ii) all integrity tests pass, (iii) MN9 rate declines with dose and k₅₀ is bracketed by the tested range with an informative confidence interval, and (iv) the inhibitory-gain curve differs from a random-edge control. A flat, non-monotonic or non-specific result is reported as a negative result.
+
+## Baseline reproduction (Gate 1, passed 2026-12-08)
+
+Our runs of the unmodified reference model on FlyWire v630 (30 trials × 1 s per rate, seeds 20261201 + i) compared with Shiu et al.'s shipped reference outputs (30 trials each). Pass rule: |ours − reference| < 3 × Welch standard error of the difference.
+
+| Readout | Stimulus | Ours (Hz) | Reference (Hz) | z |
+|---|---|---|---|---|
+| MN9 | 100 Hz | 68.57 ± 5.28 | 67.03 ± 6.60 | +0.98 |
+| MN9 | 200 Hz | 93.30 ± 4.92 | 93.27 ± 3.15 | +0.03 |
+| Sugar GRN (mean of 21) | 100 Hz | 99.08 | 98.98 | +0.20 |
+| Sugar GRN (mean of 21) | 200 Hz | 196.63 | 196.75 | −0.20 |
+
+MN9 values are mean ± SD across trials (population SD). The sugar neurons fire about 1–2% below the commanded rate in both our runs and the reference; a separate simulation of the sugar neurons with no synapses shows this comes from the 0.1 ms time step (input arriving during a spike step is lost), not from network inhibition.
+
+![MN9 firing rate per trial, ours vs reference, at 100 Hz and 200 Hz sugar-neuron stimulation](results/baseline/gate1_mn9_per_trial.png)
+
+Runs were produced from a clean, committed tree at commit `23a2b00`; all criteria, provenance and checksums are in [`results/baseline/gate1_report.md`](results/baseline/gate1_report.md).
 
 ## Perturbation design (Stage 2)
 
