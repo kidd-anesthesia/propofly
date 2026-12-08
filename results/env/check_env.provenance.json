@@ -1,5 +1,35 @@
 {
-  "model_py_path": "/Users/adam/Documents/code/propofly/external/Drosophila_brain_model/model.py",
+  "script": "scripts/check_env.py",
+  "gate": false,
+  "tree_state": "clean",
+  "git_at_start": {
+    "repo_commit": "568b48824a0048624ac9be13379a33f7f2dbddc2",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "568b48824a0048624ac9be13379a33f7f2dbddc2",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T02:55:02+00:00",
+  "written_at": "2026-12-08T02:55:03+00:00",
+  "wall_time_s": 0.683,
+  "peak_rss_mb": 200.4,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
   "compiler": {
     "env_CC": "/usr/bin/clang",
     "env_CXX": "/usr/bin/clang++",
@@ -7,48 +37,59 @@
     "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
     "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
   },
-  "codeobject_classes": [
-    "CythonCodeObject"
-  ],
-  "toy_spikes": 90,
-  "w_reset_identical_spikes": true,
-  "w_with_namespace_entry": "ran without error (w treated as local scratch variable, namespace value ignored)",
-  "w_with_caller_scope": "ran without error; spikes identical to Shiu's reset: True",
-  "versions": {
+  "packages": {
     "python": "3.10.22",
     "brian2": "2.5.1",
     "numpy": "1.24.4",
-    "cython": "0.29.33",
+    "Cython": "0.29.33",
     "pandas": "2.3.3",
     "pyarrow": "25.0.0",
     "scipy": "1.15.2",
-    "pyyaml": "6.0.3",
+    "yaml": "6.0.3",
     "matplotlib": "3.10.9",
     "joblib": "1.6.0",
-    "pytest": "9.2.0",
-    "machine": "arm64",
-    "macos": "26.6.2"
+    "setuptools": "67.7.2"
   },
-  "provenance": {
-    "script": "scripts/check_env.py",
-    "repo_commit": "944cc6282354bfa67f2b3182831baa142b85620a",
-    "repo_dirty": true,
-    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
-    "submodule_clean": true,
+  "model_py_path": "/Users/adam/Documents/code/propofly/external/Drosophila_brain_model/model.py",
+  "model_py_sha256": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e",
+  "brian2_codegen_target": "cython",
+  "toy_params": {
+    "n_neurons": 10,
+    "t_run_ms": 200.0,
+    "poisson_rate_hz": 100,
+    "seed": 20261201,
+    "reset": "v = v_rst; w = 0; g = 0 * mV"
+  },
+  "results": {
     "model_py_path": "/Users/adam/Documents/code/propofly/external/Drosophila_brain_model/model.py",
-    "compiler_path": "/usr/bin/clang",
-    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
-    "model_py_sha256": "fc45837d7122c6ce2a7f3f2f23c515992e4b232aadb919efabb72337fac88e4e",
-    "brian2_codegen_target": "cython",
-    "toy_params": {
-      "n_neurons": 10,
-      "t_run_ms": 200.0,
-      "poisson_rate_hz": 100,
-      "seed": 20261201,
-      "reset": "v = v_rst; w = 0; g = 0 * mV"
+    "compiler": {
+      "env_CC": "/usr/bin/clang",
+      "env_CXX": "/usr/bin/clang++",
+      "compiler_path": "/usr/bin/clang",
+      "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
     },
-    "host": "Adams-iMac.local",
-    "peak_rss_mb": 247.65625,
-    "written_at": "2026-12-07T20:45:43-0600"
+    "codeobject_classes": [
+      "CythonCodeObject"
+    ],
+    "toy_spikes": 90,
+    "w_reset_identical_spikes": true,
+    "w_with_namespace_entry": "ran without error (w treated as local scratch variable, namespace value ignored)",
+    "w_with_caller_scope": "ran without error; spikes identical to Shiu's reset: True",
+    "versions": {
+      "python": "3.10.22",
+      "brian2": "2.5.1",
+      "numpy": "1.24.4",
+      "cython": "0.29.33",
+      "pandas": "2.3.3",
+      "pyarrow": "25.0.0",
+      "scipy": "1.15.2",
+      "pyyaml": "6.0.3",
+      "matplotlib": "3.10.9",
+      "joblib": "1.6.0",
+      "pytest": "9.2.0",
+      "machine": "arm64",
+      "macos": "26.6.2"
+    }
   }
 }
