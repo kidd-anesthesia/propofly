@@ -1,5 +1,56 @@
 {
-  "version": "v630",
+  "script": "scripts/verify_data.py",
+  "gate": false,
+  "tree_state": "clean",
+  "git_at_start": {
+    "repo_commit": "20c18a3bd06a78de8630e176a72c42e0dd712871",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "20c18a3bd06a78de8630e176a72c42e0dd712871",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T02:54:48+00:00",
+  "written_at": "2026-12-08T02:54:49+00:00",
+  "wall_time_s": 1.398,
+  "peak_rss_mb": 2211.5,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "connectome": "v630",
   "stats": {
     "n_neurons": 127400,
     "n_edges": 14687178,
