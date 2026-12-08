@@ -1,0 +1,150 @@
+{
+  "script": "scripts/check_perturb_identity.py",
+  "gate": true,
+  "tree_state": "clean",
+  "declared_outputs": [
+    "results/stage2/phase1_identity_check.json"
+  ],
+  "declared_outputs_uncommitted_at_write": [],
+  "git_at_start": {
+    "repo_commit": "ce037e72e8d113407c182351c5d6ef54090920c8",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "ce037e72e8d113407c182351c5d6ef54090920c8",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T22:50:00+00:00",
+  "written_at": "2026-12-08T22:50:22+00:00",
+  "wall_time_s": 21.846,
+  "peak_rss_mb": 274.8,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "question": "k = 1 via the perturbation worker is bit-identical to Gate 1 (trials 0-4, 100 Hz)",
+  "all_bit_identical": true,
+  "gate1_run": "sugarR_100Hz__8a194ba97f",
+  "plan": "identity_k1_sugarR_100Hz__09d33331d7",
+  "perturbation": {
+    "mask": "inhibitory",
+    "k": 1.0,
+    "mask_seed": null
+  },
+  "condition_log": {
+    "k": 1.0,
+    "mask": "inhibitory",
+    "mask_seed": null,
+    "n_edges": 14687178,
+    "n_edges_in_mask": 5886646,
+    "n_edges_value_changed": 0,
+    "excitatory_sum_pristine": 31462331.0,
+    "excitatory_sum_scaled": 31462331.0,
+    "inhibitory_sum_pristine": -21331308.0,
+    "inhibitory_sum_scaled": -21331308.0,
+    "unmasked_sum_unchanged": true,
+    "masked_sum_equals_pristine_times_k": true,
+    "pristine_sha256": "6b81a90b3e690bced4f32a2a974ed89c201464d764f15201b303e80ec2ef15f1",
+    "n_synapses_order_checked": 14687178
+  },
+  "per_trial": [
+    {
+      "trial": 0,
+      "seed": 20261201,
+      "bit_identical": true,
+      "n_spikes": 9841,
+      "n_spikes_gate1": 9841,
+      "peak_rss_mb": 3627.34375,
+      "sim_wall_s": 3.220723208010895,
+      "process_wall_s": 4.189217915991321
+    },
+    {
+      "trial": 1,
+      "seed": 20261202,
+      "bit_identical": true,
+      "n_spikes": 9821,
+      "n_spikes_gate1": 9821,
+      "peak_rss_mb": 3476.890625,
+      "sim_wall_s": 3.141007875005016,
+      "process_wall_s": 4.123515209008474
+    },
+    {
+      "trial": 2,
+      "seed": 20261203,
+      "bit_identical": true,
+      "n_spikes": 10151,
+      "n_spikes_gate1": 10151,
+      "peak_rss_mb": 3568.453125,
+      "sim_wall_s": 3.1549164169991855,
+      "process_wall_s": 4.131910374999279
+    },
+    {
+      "trial": 3,
+      "seed": 20261204,
+      "bit_identical": true,
+      "n_spikes": 9884,
+      "n_spikes_gate1": 9884,
+      "peak_rss_mb": 3621.578125,
+      "sim_wall_s": 3.1449201250215992,
+      "process_wall_s": 4.130364000011468
+    },
+    {
+      "trial": 4,
+      "seed": 20261205,
+      "bit_identical": true,
+      "n_spikes": 10050,
+      "n_spikes_gate1": 10050,
+      "peak_rss_mb": 3647.875,
+      "sim_wall_s": 3.171439208002994,
+      "process_wall_s": 4.159569290990476
+    }
+  ],
+  "max_peak_rss_mb_single_worker": 3647.875,
+  "gate1_single_worker_peak_mb": 3063,
+  "brian_cache": {
+    "before": {
+      "path": "~/Library/Caches/cython/brian_extensions",
+      "n_files": 11364,
+      "n_so": 5682,
+      "mb": 435.2
+    },
+    "after": {
+      "path": "~/Library/Caches/cython/brian_extensions",
+      "n_files": 11364,
+      "n_so": 5682,
+      "mb": 435.2
+    }
+  }
+}
