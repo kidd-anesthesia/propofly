@@ -58,7 +58,7 @@ def main():
     rate = cfg["r_poi_hz"][0]
     plan = plan_experiment(label=f"equivcheck_sugarR_{rate}Hz", r_poi_hz=rate, n_run=cfg["n_run"],
                            t_run_ms=cfg["t_run_ms"], seed_base=cfg["seed_base"],
-                           connectome=cfg["connectome"], prov_dir=OUT.parent,
+                           connectome=cfg["connectome"], perturbation=None, prov_dir=OUT.parent,
                            raw_dir=REPO / "results" / "raw" / "runner_check")
     k = args.n_trials
     cache0 = cache_stats()

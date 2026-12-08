@@ -56,7 +56,7 @@ def main():
     compute = yaml.safe_load((REPO / "config" / "compute.yaml").read_text())
     plan = plan_experiment(label="explore_sugarR_200Hz", r_poi_hz=cfg["r_poi_hz"], n_run=cfg["n_run"],
                            t_run_ms=cfg["t_run_ms"], seed_base=cfg["seed_base"],
-                           connectome=cfg["connectome"], prov_dir=OUT)
+                           connectome=cfg["connectome"], perturbation=None, prov_dir=OUT)
     declared = declare_outputs([plan["prov_path"], REPORT, SUMMARY])
     run = start_run(SCRIPT, gate=False, declared_outputs=declared)
     rec = run_experiment(plan, n_proc=compute["n_proc"], gate=False, script=SCRIPT,

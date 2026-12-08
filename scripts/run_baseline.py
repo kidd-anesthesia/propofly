@@ -27,7 +27,7 @@ def plan_from_config(cfg, rate, pilot_n_run=None):
     return plan_experiment(
         label=f"{'pilot_' if pilot else ''}sugarR_{rate}Hz", r_poi_hz=rate,
         n_run=pilot_n_run if pilot else cfg["n_run"], t_run_ms=cfg["t_run_ms"],
-        seed_base=cfg["seed_base"], connectome=cfg["connectome"],
+        seed_base=cfg["seed_base"], connectome=cfg["connectome"], perturbation=None,
         prov_dir=REPO / "results" / ("pilot" if pilot else "baseline"))
 
 

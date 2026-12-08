@@ -92,3 +92,27 @@ def test_default_n_proc_is_3_and_never_exceeds_memory_rule():
     pipe = _pipeline()
     assert pipe.choose_n_proc(3063, 3) == (3, 4)
     assert pipe.choose_n_proc(5000, 3) == (2, 2)      # memory rule still wins when tighter
+
+
+def test_gate1_experiment_names_unchanged_by_perturbation_support():
+    """perturbation=None must hash exactly as before, so Gate 1 names/paths still resolve."""
+    import importlib.util
+    import yaml
+    spec = importlib.util.spec_from_file_location("run_baseline", REPO / "scripts" / "run_baseline.py")
+    rb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rb)
+    cfg = yaml.safe_load((REPO / "config" / "baseline.yaml").read_text())
+    assert rb.plan_from_config(cfg, 100)["exp_name"] == "sugarR_100Hz__8a194ba97f"
+    assert rb.plan_from_config(cfg, 200)["exp_name"] == "sugarR_200Hz__b8c9b54094"
+
+
+def test_perturbation_spec_is_explicit_and_hashed():
+    p = R.build_params(100, 30, 1000)
+    base = R.experiment_name("x", p, "v630", "s", [1], [7])
+    k1 = R.experiment_name("x", p, "v630", "s", [1], [7], {"mask": "inhibitory", "k": 1, "mask_seed": None})
+    k2 = R.experiment_name("x", p, "v630", "s", [1], [7], {"mask": "inhibitory", "k": 2, "mask_seed": None})
+    assert len({base[1], k1[1], k2[1]}) == 3
+    for bad in ({"mask": "inhibitory", "k": 2}, {"mask": "random_edge", "k": 2, "mask_seed": None},
+                {"mask": "inhibitory", "k": 2, "mask_seed": 3}, {"mask": "all", "k": 2, "mask_seed": None}):
+        with pytest.raises(ValueError):
+            R.check_perturbation(bad)
