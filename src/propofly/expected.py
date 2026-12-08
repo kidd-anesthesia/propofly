@@ -27,3 +27,14 @@ GOLDEN = {
 GOLDEN_N_RUN = 30
 GOLDEN_T_RUN_S = 1.0
 SHIU_DEFAULT_R_POI_HZ = 150
+
+# Gate 1 criteria (prompts/01 Phase 4 step 4; stimulus criterion changed 2026-12-07 before any
+# Phase 4 data existed, see docs/decisions.md). Applied by src/propofly/gate.py.
+GATE1 = {
+    "welch_se_multiplier": 3,       # pass if |ours - reference| < 3 x Welch SE of the difference
+    "welch_ddof": 1,                # sample variance in the SE
+    "welch_applies_to": ["mn9_per_trial_rate", "sugar_grn_per_trial_mean_rate"],
+    "commanded_deficit": "reported for information only (not a criterion)",
+    "mn9_trial_sd_must_exceed": 0.0,
+    "submodule_must_be_clean": True,
+}

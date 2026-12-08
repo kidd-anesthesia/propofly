@@ -41,3 +41,11 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - `src/propofly/readout.py` reproduces the golden numbers: MN9 67.03 ± 6.60 Hz (100 Hz file) and 93.27 ± 3.15 Hz (200 Hz file), population SD (ddof=0), 30 trials; sugar GRN mean 98.98 Hz and 196.75 Hz. Identical to Shiu's own `utils.get_rate` on the same files.
 - The 200 Hz file was made at ~200 Hz, not the code's 150 Hz default (196.75 Hz is 3.25 Hz from 200, 46.75 Hz from 150).
 - **Note for Phase 4's ±3% stimulus criterion:** even Shiu's reference sugar GRNs fire slightly *below* the commanded rate (−1.0% at 100 Hz, −1.6% at 200 Hz; per-neuron range 95.0–102.6 and 191.3–202.1 Hz). That fits within ±3%, but the margin at 200 Hz is ~1.4 percentage points. Likely contributor (unverified): with dt = 0.1 ms, two Poisson input events landing in one time step produce only one spike. Our Phase 4 run should show the same small deficit; it is not a reason to change anything.
+
+## 2026-12-07 — Gate 1 stimulus criterion changed (Adam), BEFORE any Phase 4 data exists
+- Made before any Phase 4 simulation was run: `results/raw/` is empty and `results/baseline/` holds no outputs (checked at the time of writing).
+- **OLD:** sugar GRN measured rate within ±3% of the commanded rate.
+- **NEW:** |our mean GRN rate − reference GRN rate| < 3 × SE of the difference (Welch, on per-trial means: for each trial, the mean rate over the 21 GRNs), the same test as MN9. The deficit vs the commanded rate is still reported, for information only.
+- **Reason:** Shiu's reference itself is 1.6% below the commanded rate at 200 Hz (196.75 Hz) and 1.0% below at 100 Hz (98.98 Hz). The question for Gate 1 is whether we reproduce the reference, so the stimulus check compares with the reference, not with an idealized commanded rate.
+- Welch SE uses sample variances (ddof=1): SE = sqrt(s₁²/n₁ + s₂²/n₂). (The MN9 SD *reported* alongside the golden numbers stays ddof=0, as in Shiu's `get_rate`.)
+- Updated to match: prompts/01 Phase 4 step 4, SETUP_GUIDE Gate 1 line, `src/propofly/expected.py` (`GATE1`), `src/propofly/gate.py`, `tests/test_gate.py`.

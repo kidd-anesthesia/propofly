@@ -70,7 +70,7 @@ A repo where (a) the reference model is pinned and untouched, (b) the connectome
 3. **Full:** v630 at 100 Hz and 200 Hz, `n_run = 30`.
 4. Compare with Phase 3's golden numbers:
    - Pass if |our mean − reference mean| < 3 × SE of the difference (Welch), for MN9 at both rates
-   - AND the sugar GRN measured rate is within ±3% of the commanded rate
+   - AND the sugar GRN rate matches the reference: |our mean − reference mean| < 3 × SE of the difference (Welch, on per-trial means over the 21 GRNs), the same test as MN9. The deficit vs the commanded rate is reported for information only. *(Changed 2026-12-07, before any Phase 4 data existed; was "within ±3% of the commanded rate". See docs/decisions.md.)*
    - AND trial-to-trial SD of MN9 > 0 (seeds really differ)
    - AND the submodule is still clean (`git -C external/Drosophila_brain_model status --porcelain` is empty)
 5. Write `results/baseline/gate1_summary.csv` and one simple figure: MN9 rate per trial, ours vs reference, at both rates.

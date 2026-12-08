@@ -122,7 +122,7 @@ There is also a modeling trap that isn't a code bug. In this LIF form (`dv/dt = 
 ### Weekend 2 (Dec 12–13): baseline reproduction (Gate 1)
 
 6. Phase 4: 5-trial pilot (measures time and memory), then 30 trials at 100 Hz and 200 Hz on v630.
-7. Gate 1 passes if MN9 matches the reference within tolerance and the sugar GRNs fire at the commanded rate. If it fails, **stop and debug. Do not tune parameters.**
+7. Gate 1 passes if MN9 and the sugar GRN rate both match the reference within tolerance (Welch, 3 × SE; changed 2026-12-07, see docs/decisions.md). If it fails, **stop and debug. Do not tune parameters.**
 
 ### By ~Dec 19: citable
 
