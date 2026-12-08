@@ -15,3 +15,15 @@ V630 = {
 
 MN9 = 720575940660219265
 SUGAR_ID_ABSENT_IN_V783 = 720575940620900446
+
+# Shiu's shipped reference outputs (external/Drosophila_brain_model/results/example/), v630,
+# 30 trials x 1 s. Stated in CLAUDE.md / prompt 01 Phase 3 before our readout was written.
+# MN9: mean ± population SD (ddof=0), to 0.1 Hz. Sugar GRN: mean over the 21 neurons, given
+# only to ~1 Hz ("≈ 99", "≈ 197").
+GOLDEN = {
+    "sugarR_100Hz.parquet": {"commanded_hz": 100, "mn9_mean": 67.0, "mn9_sd": 6.6, "sugar_mean_approx": 99},
+    "sugarR.parquet": {"commanded_hz": 200, "mn9_mean": 93.3, "mn9_sd": 3.2, "sugar_mean_approx": 197},
+}
+GOLDEN_N_RUN = 30
+GOLDEN_T_RUN_S = 1.0
+SHIU_DEFAULT_R_POI_HZ = 150
