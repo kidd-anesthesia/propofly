@@ -60,3 +60,16 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - **Phase 4 runner** moved from drafts into the repo: `src/propofly/run.py` (plan → run → provenance), `src/propofly/trial_worker.py` (one trial per fresh Python process, saved atomically as soon as it finishes), `src/propofly/gate1_eval.py`, `scripts/run_baseline.py`, `scripts/gate1.py`, `scripts/phase4_pipeline.py` (pilot → n_proc → both full runs → Gate 1, unattended).
 - **Fresh process per trial** (instead of reused joblib workers), to avoid Brian recompiling every trial: Brian bakes growing object names (poissoninput_21, …) into the generated code. Shiu's code is unchanged. Accepted only if `scripts/check_runner_equivalence.py` shows identical spikes for identical seeds (result to be logged below).
 - **Fresh-process runner accepted (2026-12-08).** `scripts/check_runner_equivalence.py`, 100 Hz baseline seeds 20261201–03, 3 trials each way: spikes **identical** for every trial (9,841 / 9,821 / 10,151 spikes). Reused worker (one PID): 2.7 s, then 18.3 s and 18.2 s per trial (recompiling), peak memory growing 3.08 → 3.86 → 4.00 GB. Fresh process: 26.6 s for the first trial (one-time compile), then 2.7 s per trial (3.7 s including process start), peak flat at ~3.06 GB. Brian cache: 11,150 files / 426.8 MB before, 11,210 / 429.4 MB after the fresh runs, 11,294 / 432.6 MB after the reused-worker runs. Result: `results/runner_check/runner_equivalence.json` (clean tree @b51a67f).
+
+## 2026-12-08 — Gate 1 PASS (Adam approved)
+- Baseline reproduction passed every Gate 1 criterion. Runs produced 2026-12-08 05:36–05:39 by `scripts/phase4_pipeline.py` from a clean, committed tree at **commit 23a2b00** (submodule 91bdd1e clean); outputs committed in the commit tagged `gate1-pass`.
+- Welch |ours − reference| < 3 SE (ddof=1), 30 vs 30 trials:
+  - MN9 100 Hz: 68.57 vs 67.03 Hz, diff +1.53, SE 1.57, **z = +0.98**
+  - MN9 200 Hz: 93.30 vs 93.27 Hz, diff +0.03, SE 1.08, **z = +0.03**
+  - Sugar GRN 100 Hz: 99.08 vs 98.98 Hz, diff +0.10, SE 0.48, **z = +0.20**
+  - Sugar GRN 200 Hz: 196.63 vs 196.75 Hz, diff −0.12, SE 0.60, **z = −0.20**
+- MN9 trial SD > 0 (5.28 and 4.92 Hz, ddof=0); raw spike checksums match; submodule clean during and after.
+- Information only: GRN deficit vs commanded 0.92% (ref 1.02%) at 100 Hz, 1.68% (ref 1.62%) at 200 Hz.
+- Pilot (100 Hz, 5 trials, 1 worker): per-worker peak 3,063 MB; trial 0 rerun identical. n_proc = min(4, floor(12,288 / 3,063)) = 4 for these runs.
+- Observation, not a criterion: MN9 trial SD at 200 Hz is 4.92 Hz (ours) vs 3.15 Hz (reference); at 100 Hz 5.28 vs 6.60.
+- Outputs: `results/baseline/gate1_report.md`, `gate1_summary.csv`, `gate1_mn9_per_trial.png`, `gate1.provenance.json`, both run provenance files, `phase4_pipeline_report.md`; pilot in `results/pilot/`. Raw spikes in `results/raw/` (gitignored; sha256 in provenance).

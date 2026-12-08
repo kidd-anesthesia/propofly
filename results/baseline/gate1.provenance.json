@@ -1,0 +1,105 @@
+{
+  "script": "scripts/phase4_pipeline.py",
+  "gate": true,
+  "tree_state": "clean",
+  "declared_outputs": [
+    "results/baseline/gate1.provenance.json",
+    "results/baseline/gate1_mn9_per_trial.png",
+    "results/baseline/gate1_report.md",
+    "results/baseline/gate1_summary.csv",
+    "results/baseline/phase4_pipeline.provenance.json",
+    "results/baseline/phase4_pipeline_report.md",
+    "results/baseline/sugarR_100Hz__8a194ba97f.provenance.json",
+    "results/baseline/sugarR_200Hz__b8c9b54094.provenance.json",
+    "results/pilot/pilot_sugarR_100Hz__959e18160e.provenance.json"
+  ],
+  "declared_outputs_uncommitted_at_write": [
+    "results/baseline/gate1_mn9_per_trial.png",
+    "results/baseline/gate1_report.md",
+    "results/baseline/gate1_summary.csv",
+    "results/baseline/sugarR_100Hz__8a194ba97f.provenance.json",
+    "results/baseline/sugarR_200Hz__b8c9b54094.provenance.json",
+    "results/pilot/pilot_sugarR_100Hz__959e18160e.provenance.json"
+  ],
+  "git_at_start": {
+    "repo_commit": "23a2b00274bc7c8331f798e56d51de0911d73674",
+    "repo_dirty": true,
+    "repo_dirty_files": [
+      "results/baseline/sugarR_100Hz__8a194ba97f.provenance.json",
+      "results/baseline/sugarR_200Hz__b8c9b54094.provenance.json",
+      "results/pilot/pilot_sugarR_100Hz__959e18160e.provenance.json"
+    ],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "23a2b00274bc7c8331f798e56d51de0911d73674",
+    "repo_dirty": true,
+    "repo_dirty_files": [
+      "results/baseline/gate1_mn9_per_trial.png",
+      "results/baseline/gate1_report.md",
+      "results/baseline/gate1_summary.csv",
+      "results/baseline/sugarR_100Hz__8a194ba97f.provenance.json",
+      "results/baseline/sugarR_200Hz__b8c9b54094.provenance.json",
+      "results/pilot/pilot_sugarR_100Hz__959e18160e.provenance.json"
+    ],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T11:39:04+00:00",
+  "written_at": "2026-12-08T11:39:05+00:00",
+  "wall_time_s": 0.757,
+  "peak_rss_mb": 340.0,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "gate_pass": true,
+  "criteria": {
+    "welch_se_multiplier": 3,
+    "welch_ddof": 1,
+    "welch_applies_to": [
+      "mn9_per_trial_rate",
+      "sugar_grn_per_trial_mean_rate"
+    ],
+    "commanded_deficit": "reported for information only (not a criterion)",
+    "mn9_trial_sd_must_exceed": 0.0,
+    "submodule_must_be_clean": true
+  },
+  "runs": {
+    "100": "sugarR_100Hz__8a194ba97f.provenance.json",
+    "200": "sugarR_200Hz__b8c9b54094.provenance.json"
+  },
+  "outputs": {
+    "csv": "results/baseline/gate1_summary.csv",
+    "png": "results/baseline/gate1_mn9_per_trial.png",
+    "md": "results/baseline/gate1_report.md",
+    "prov": "results/baseline/gate1.provenance.json"
+  }
+}
