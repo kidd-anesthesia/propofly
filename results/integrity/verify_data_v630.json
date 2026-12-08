@@ -1,0 +1,114 @@
+{
+  "version": "v630",
+  "stats": {
+    "n_neurons": 127400,
+    "n_edges": 14687178,
+    "n_negative": 5886646,
+    "n_positive": 8800532,
+    "n_zero": 0,
+    "sum_positive": 31462331,
+    "sum_negative": -21331308,
+    "indices_in_range": true,
+    "pre_id_matches": 14687178,
+    "post_id_matches": 14687178,
+    "n_mixed_sign_presynaptic": 0,
+    "mixed_sign_examples": [],
+    "n_presynaptic_neurons": 127015,
+    "n_inhibitory_presynaptic": 40472,
+    "excitatory_values": [
+      -1,
+      1
+    ],
+    "weight_equals_sign_times_count": true,
+    "min_connectivity": 1,
+    "n_self_loops": 0,
+    "n_duplicate_pre_post_pairs": 0,
+    "n_incomplete_neurons": 0
+  },
+  "checks": [
+    {
+      "name": "n_neurons",
+      "expected": 127400,
+      "actual": 127400,
+      "pass": true
+    },
+    {
+      "name": "n_edges",
+      "expected": 14687178,
+      "actual": 14687178,
+      "pass": true
+    },
+    {
+      "name": "n_negative",
+      "expected": 5886646,
+      "actual": 5886646,
+      "pass": true
+    },
+    {
+      "name": "n_positive",
+      "expected": 8800532,
+      "actual": 8800532,
+      "pass": true
+    },
+    {
+      "name": "n_zero",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "sum_positive",
+      "expected": 31462331,
+      "actual": 31462331,
+      "pass": true
+    },
+    {
+      "name": "sum_negative",
+      "expected": -21331308,
+      "actual": -21331308,
+      "pass": true
+    },
+    {
+      "name": "edge indices within 0..N-1",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "Presynaptic_ID == ids[Presynaptic_Index] (edges)",
+      "expected": 14687178,
+      "actual": 14687178,
+      "pass": true
+    },
+    {
+      "name": "Postsynaptic_ID == ids[Postsynaptic_Index] (edges)",
+      "expected": 14687178,
+      "actual": 14687178,
+      "pass": true
+    },
+    {
+      "name": "presynaptic neurons with mixed-sign outputs",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "name": "sugar GRNs present (of 21)",
+      "expected": 21,
+      "actual": 21,
+      "pass": true
+    },
+    {
+      "name": "MN9 present",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "MN9 in YAML == known MN9",
+      "expected": 720575940660219265,
+      "actual": 720575940660219265,
+      "pass": true
+    }
+  ]
+}

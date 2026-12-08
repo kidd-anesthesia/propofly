@@ -26,6 +26,9 @@ import brian2  # noqa: E402
 from brian2 import (NeuronGroup, PoissonInput, SpikeMonitor, Network, prefs,  # noqa: E402
                     mV, ms, Hz, defaultclock)
 import model as shiu_model  # noqa: E402
+from propofly.provenance import start_run, write_provenance  # noqa: E402
+
+RUN = start_run("scripts/check_env.py", gate=False)  # exploratory: never used for a gate
 
 N_TOY = 10
 T_TOY = 200 * ms
@@ -155,32 +158,17 @@ for k, v in versions.items():
     print(f"{k:11s} {v}")
 results["versions"] = versions
 
-# ---------------------------------------------------------------- provenance (CLAUDE.md rule 9)
-import hashlib, subprocess, socket, time, resource  # noqa: E401,E402
+# ---------------------------------------------------------------- provenance (CLAUDE.md rules 9, 11)
+import hashlib  # noqa: E402
 
-
-def _git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout.strip()
-
-
-results["provenance"] = {
-    "script": "scripts/check_env.py",
-    "repo_commit": _git("-C", str(REPO), "rev-parse", "HEAD"),
-    "repo_dirty": bool(_git("-C", str(REPO), "status", "--porcelain")),
-    "submodule_commit": _git("-C", str(SHIU), "rev-parse", "HEAD"),
-    "submodule_clean": _git("-C", str(SHIU), "status", "--porcelain") == "",
+out = REPO / "results" / "env" / "check_env.provenance.json"
+record = write_provenance(RUN, out, {
     "model_py_path": model_path,
-    "compiler_path": compiler["compiler_path"],
-    "compiler_version": compiler["compiler_version"],
     "model_py_sha256": hashlib.sha256(Path(model_path).read_bytes()).hexdigest(),
     "brian2_codegen_target": prefs.codegen.target,
     "toy_params": {"n_neurons": N_TOY, "t_run_ms": float(T_TOY / ms), "poisson_rate_hz": 100,
                    "seed": SEED, "reset": params0["eq_rst"]},
-    "host": socket.gethostname(),
-    "peak_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**20,  # macOS: bytes
-    "written_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-}
-out = REPO / "results" / "env" / "check_env.provenance.json"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps(results, indent=2) + "\n")
-print("\nprovenance written:", out.relative_to(REPO))
+    "results": results,
+})
+print(f"\nprovenance written: {out.relative_to(REPO)} (tree_state={record['tree_state']}, "
+      f"commit {record['git_at_start']['repo_commit'][:7]})")

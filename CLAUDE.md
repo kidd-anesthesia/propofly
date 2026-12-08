@@ -12,8 +12,9 @@ Purpose: add anesthetic-like perturbations to the Shiu et al. 2024 Drosophila LI
 6. **No in-place weight mutation across conditions.** Every condition builds its weights from the pristine source array.
 7. **No implicit defaults.** Stimulus rate, trial count, duration, connectome version and seed base are passed explicitly. Always `copy.deepcopy` any params dict, never edit `default_params`.
 8. **Cache keys include a parameter hash.** Shiu's `run_exp` skips experiments whose output file already exists, so experiment names must encode a hash of every parameter that matters.
-9. **Every run writes provenance JSON**: git commit (repo + submodule), connectome version, all params, seeds per trial, package versions, wall time, peak memory, host.
+9. **Every run writes provenance JSON**: git commit (repo + submodule), connectome version, all params, seeds per trial, package versions, compiler path + version, wall time, peak memory, host (fixed label `propofly-mac-1` plus hardware; never the real hostname). Written through `src/propofly/provenance.py`.
 10. **No perturbation code before Gate 1 (baseline reproduction) is approved.**
+11. **Gate results come only from a clean, committed working tree** (repo and submodule; untracked files count). `provenance.py` refuses to start or write a gate run if the tree is dirty or HEAD changes mid-run. Exploratory runs may proceed on a dirty tree but are labeled `tree_state: "dirty"`, `gate: false`, and can never be cited for a gate.
 
 ## Working style
 - Work only on the phase you were asked to do. End each phase with the STOP report template from the active prompt doc, then wait.

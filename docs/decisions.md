@@ -26,3 +26,13 @@ Dated, append-only. Every gate result, parameter choice, and deviation from plan
 - **conda-forge only** (Shiu's environment.yml lists Anaconda `defaults` first).
 - **Package renamed** `src/flyanesth` → `src/propofly`; CLAUDE.md, prompts/ and SETUP_GUIDE updated. (The earlier 2026-12-07 entry saying the old name was kept is superseded by this one.)
 - Phase 0 scratch copy of Shiu's repo (outside this folder) deleted.
+
+## 2026-12-07 — Phase 2: data integrity (v630), awaiting approval
+- All 14 required checks PASS with exactly the expected numbers (127,400 neurons; 14,687,178 edges; 5,886,646 negative / 8,800,532 positive / 0 zero; sums +31,462,331 / −21,331,308; ID↔index columns agree on 100% of edges; 0 mixed-sign presynaptic neurons; 21/21 sugar GRNs and MN9 present). 21/21 pytest tests pass.
+- Our root-ID→index map is identical to Shiu's own `flyid2i` construction for all 127,400 neurons.
+- Float hazard quantified: in v630, 24,370 neurons share a float64 value with another neuron, so float-cast IDs cannot be told apart. MN9 becomes …264 (off by one) and is then not in the connectome. `ids.py` refuses float input.
+
+## 2026-12-07 — Phase 2 approved (Adam); notes carried into Phase 3/4
+- **Provenance host:** records the fixed label `propofly-mac-1` plus hardware (chip, RAM, core counts, macOS), never the real hostname. All provenance goes through `src/propofly/provenance.py`.
+- **New CLAUDE.md rule 11:** gate results must come from a clean, committed working tree. `provenance.py` refuses to start or write a gate run otherwise; exploratory runs are labeled `tree_state: "dirty"`, `gate: false`.
+- **Phase 4 memory budget (Adam's Mac: Apple M4, 16 GB RAM, 8 cores = 4 performance + 4 efficiency).** Loading the full v630 data took a 2.2 GB peak in `verify_data.py`. Each joblib worker loads its own copy of the data *before* Brian builds the 14.7M-synapse network on top of it, so per-worker peak will be at least ~2.2 GB plus Brian's synapse arrays. The `n_proc` recommendation must come from the measured pilot peak per worker (not a guess), leaving headroom for macOS and other apps (assume ~4 GB), i.e. n_proc ≤ floor(12 GB / measured per-worker peak), and not more than the 4 performance cores.
