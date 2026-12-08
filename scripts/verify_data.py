@@ -3,7 +3,6 @@
 Prints every check with the actual number. Exit code 1 if any required check fails.
 Run:  conda run -n propofly python scripts/verify_data.py
 """
-import json
 import sys
 from pathlib import Path
 
@@ -14,8 +13,10 @@ from propofly import expected  # noqa: E402
 from propofly.data import load_connectome  # noqa: E402
 from propofly.ids import load_neuron_ids  # noqa: E402
 from propofly.integrity import compute_stats  # noqa: E402
+from propofly.provenance import start_run, write_provenance  # noqa: E402
 
 VERSION = "v630"
+RUN = start_run("scripts/verify_data.py", gate=False)
 
 conn = load_connectome(VERSION)
 stats = compute_stats(conn)
@@ -54,9 +55,8 @@ print(f"  sugar GRN Brian indices: {sugar_idx.tolist()}")
 print(f"  MN9 Brian index: {mn9_idx.tolist()}")
 
 out = REPO / "results" / "integrity" / f"verify_data_{VERSION}.json"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(json.dumps({"version": VERSION, "stats": stats,
-                           "checks": [{"name": n, "expected": e, "actual": a, "pass": e == a}
-                                      for n, e, a in checks]}, indent=2, default=str) + "\n")
+write_provenance(RUN, out, {"connectome": VERSION, "stats": stats,
+                            "checks": [{"name": n, "expected": e, "actual": a, "pass": e == a}
+                                       for n, e, a in checks]})
 print(f"\n{len(checks) - failed}/{len(checks)} required checks passed. Written: {out.relative_to(REPO)}")
 sys.exit(1 if failed else 0)
