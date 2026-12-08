@@ -1,0 +1,14 @@
+# simulation outputs (large)
+results/raw/
+*.spikes.parquet
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+# brian2 build cache
+output/
+*.so
+# os / editor
+.DS_Store
+.vscode/

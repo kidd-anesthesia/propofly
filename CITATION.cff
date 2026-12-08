@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below, and cite Shiu et al. 2024 and the FlyWire papers listed in README.md."
+title: "Propofly: anesthetic-like perturbations of a whole-brain Drosophila spiking model"
+authors:
+  - family-names: Kidd
+    given-names: Adam
+    affiliation: "Department of Anesthesiology, Ochsner Clinic Foundation"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"   # add yours
+repository-code: "https://github.com/Kidd-anesthesia/propofly"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-19
+# doi: add the Zenodo DOI after the first release
