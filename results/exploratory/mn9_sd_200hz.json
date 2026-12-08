@@ -1,0 +1,128 @@
+{
+  "script": "scripts/explore_mn9_sd.py",
+  "gate": false,
+  "tree_state": "clean",
+  "declared_outputs": [
+    "results/exploratory/explore_sugarR_200Hz__23aa79fb87.provenance.json",
+    "results/exploratory/mn9_sd_200hz.json",
+    "results/exploratory/mn9_sd_200hz_report.md"
+  ],
+  "declared_outputs_uncommitted_at_write": [
+    "results/exploratory/explore_sugarR_200Hz__23aa79fb87.provenance.json",
+    "results/exploratory/mn9_sd_200hz_report.md"
+  ],
+  "git_at_start": {
+    "repo_commit": "6e804250f4f04175dd7f961c3eeec83bd4ffa920",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "6e804250f4f04175dd7f961c3eeec83bd4ffa920",
+    "repo_dirty": true,
+    "repo_dirty_files": [
+      "results/exploratory/explore_sugarR_200Hz__23aa79fb87.provenance.json",
+      "results/exploratory/mn9_sd_200hz_report.md"
+    ],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T22:04:26+00:00",
+  "written_at": "2026-12-08T22:07:19+00:00",
+  "wall_time_s": 172.69,
+  "peak_rss_mb": 465.4,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "label": "EXPLORATORY (not a gate run)",
+  "exp_name": "explore_sugarR_200Hz__23aa79fb87",
+  "seeds": "20261501..20261600",
+  "reference_30": {
+    "n": 30,
+    "mean": 93.26666666666667,
+    "sd_ddof0": 3.1510139461590594,
+    "sd_ddof1": 3.2048813344359712,
+    "sd_ci95_ddof1": [
+      2.5523897134263733,
+      4.3083706255466545
+    ]
+  },
+  "ours_gate_30": {
+    "n": 30,
+    "mean": 93.3,
+    "sd_ddof0": 4.920365840057017,
+    "sd_ddof1": 5.0044807509078195,
+    "sd_ci95_ddof1": [
+      3.985603164900146,
+      6.727599437662011
+    ]
+  },
+  "ours_new_100": {
+    "n": 100,
+    "mean": 92.73,
+    "sd_ddof0": 5.176591542704523,
+    "sd_ddof1": 5.202670254569068,
+    "sd_ci95_ddof1": [
+      4.56798009789074,
+      6.043813296190253
+    ]
+  },
+  "ours_all_130": {
+    "n": 130,
+    "mean": 92.86153846153846,
+    "sd_ddof0": 5.124231794063373,
+    "sd_ddof1": 5.144054815062696,
+    "sd_ci95_ddof1": [
+      4.585634914674517,
+      5.858562754291011
+    ]
+  },
+  "new_100_vs_reference": {
+    "var_ratio": 2.6352917039689645,
+    "p_F": 0.003935240223015674,
+    "p_brown_forsythe": 0.008666626078498092
+  },
+  "all_130_vs_reference": {
+    "var_ratio": 2.576245629825609,
+    "p_F": 0.0041889641994260155,
+    "p_brown_forsythe": 0.010738452964954045
+  },
+  "gate_30_vs_reference": {
+    "var_ratio": 2.4383393017009847,
+    "p_F": 0.019182474795975495,
+    "p_brown_forsythe": 0.06314152584559528
+  },
+  "new_100_vs_gate_30": {
+    "var_ratio": 1.0807731730077867,
+    "p_F": 0.8395306242947057,
+    "p_brown_forsythe": 0.6276407085757485
+  }
+}
