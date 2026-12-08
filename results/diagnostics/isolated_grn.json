@@ -1,0 +1,248 @@
+{
+  "script": "scripts/diag_isolated_grn.py",
+  "gate": false,
+  "tree_state": "clean",
+  "own_outputs": [
+    "results/diagnostics/isolated_grn_report.md"
+  ],
+  "git_at_start": {
+    "repo_commit": "0d8d7958f50d8ad09964c2aee53c02aa75130645",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "git_at_write": {
+    "repo_commit": "0d8d7958f50d8ad09964c2aee53c02aa75130645",
+    "repo_dirty": true,
+    "repo_dirty_files": [
+      "results/diagnostics/isolated_grn_report.md"
+    ],
+    "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
+    "submodule_clean": true
+  },
+  "started_at": "2026-12-08T03:22:20+00:00",
+  "written_at": "2026-12-08T04:26:01+00:00",
+  "wall_time_s": 3820.929,
+  "peak_rss_mb": 1169.4,
+  "host": {
+    "label": "propofly-mac-1",
+    "chip": "Apple M4",
+    "ram_gb": 16.0,
+    "cores_total": 8,
+    "cores_performance": 4,
+    "cores_efficiency": 4,
+    "macos": "26.6.2",
+    "arch": "arm64"
+  },
+  "compiler": {
+    "env_CC": "/usr/bin/clang",
+    "env_CXX": "/usr/bin/clang++",
+    "compiler_path": "/usr/bin/clang",
+    "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "packages": {
+    "python": "3.10.22",
+    "brian2": "2.5.1",
+    "numpy": "1.24.4",
+    "Cython": "0.29.33",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.0",
+    "scipy": "1.15.2",
+    "yaml": "6.0.3",
+    "matplotlib": "3.10.9",
+    "joblib": "1.6.0",
+    "setuptools": "67.7.2"
+  },
+  "config": {
+    "connectome": "v630",
+    "r_poi_hz": [
+      100,
+      200
+    ],
+    "n_run": 30,
+    "t_run_ms": 1000,
+    "seed_base": 20261301,
+    "precision_n_run": 100,
+    "precision_t_run_ms": 1000,
+    "precision_seed_base": 20261401,
+    "checkpoint_dir": "results/raw/diag_isolated_grn"
+  },
+  "dt_s": 0.0001,
+  "checkpoints": "results/raw/diag_isolated_grn/bf6fa428ad",
+  "model_py_path": "/Users/adam/Documents/code/propofly/external/Drosophila_brain_model/model.py",
+  "flags": [],
+  "results": {
+    "100": {
+      "theory": {
+        "p": 0.01,
+        "rate_hz": 99.00990099009901,
+        "deficit_pct": 0.9900990099009901
+      },
+      "isolated_30_trials": {
+        "mean_hz": 99.35238095238098,
+        "commanded_hz": 100,
+        "deficit_hz": 0.6476190476190169,
+        "deficit_pct": 0.6476190476190169,
+        "se_hz": 0.3442621579454828,
+        "per_trial_mean_hz": [
+          101.9047619047619,
+          97.61904761904762,
+          99.14285714285714,
+          99.0952380952381,
+          97.80952380952381,
+          97.42857142857143,
+          96.66666666666667,
+          98.28571428571429,
+          98.52380952380952,
+          102.76190476190476,
+          101.28571428571429,
+          99.61904761904762,
+          97.28571428571429,
+          100.14285714285714,
+          100.04761904761905,
+          96.52380952380952,
+          99.19047619047619,
+          100.19047619047619,
+          98.47619047619048,
+          99.19047619047619,
+          98.04761904761905,
+          99.23809523809524,
+          99.80952380952381,
+          98.71428571428571,
+          98.04761904761905,
+          100.52380952380952,
+          102.04761904761905,
+          98.23809523809524,
+          99.52380952380952,
+          105.19047619047619
+        ]
+      },
+      "isolated_precision_100_trials": {
+        "mean_hz": 99.14428571428573,
+        "commanded_hz": 100,
+        "deficit_hz": 0.8557142857142708,
+        "deficit_pct": 0.8557142857142708,
+        "se_hz": 0.21027289135430266,
+        "z_vs_theory": 0.6390967628836328
+      },
+      "reference_full_brain": {
+        "mean_hz": 98.9825396825397,
+        "commanded_hz": 100,
+        "deficit_hz": 1.017460317460305,
+        "deficit_pct": 1.017460317460305,
+        "file": "sugarR_100Hz.parquet"
+      },
+      "isolated30_vs_reference_welch": {
+        "ours_mean": 99.35238095238098,
+        "ref_mean": 98.9825396825397,
+        "diff": 0.36984126984128807,
+        "se": 0.49387038694053437,
+        "z": 0.7488630207865038,
+        "welch_df": 57.953954393515396,
+        "k": 3,
+        "pass": true,
+        "n_ours": 30,
+        "n_ref": 30
+      },
+      "isolated_all130_vs_reference_welch": {
+        "ours_mean": 99.1923076923077,
+        "ref_mean": 98.9825396825397,
+        "diff": 0.20976800976799836,
+        "se": 0.3971161634743157,
+        "z": 0.5282283348347404,
+        "welch_df": 45.19574791820588,
+        "k": 3,
+        "pass": true,
+        "n_ours": 130,
+        "n_ref": 30
+      }
+    },
+    "200": {
+      "theory": {
+        "p": 0.02,
+        "rate_hz": 196.078431372549,
+        "deficit_pct": 1.9607843137254901
+      },
+      "isolated_30_trials": {
+        "mean_hz": 196.69841269841268,
+        "commanded_hz": 200,
+        "deficit_hz": 3.3015873015873183,
+        "deficit_pct": 1.6507936507936591,
+        "se_hz": 0.4923759094373925,
+        "per_trial_mean_hz": [
+          199.76190476190476,
+          193.8095238095238,
+          194.95238095238096,
+          195.71428571428572,
+          196.52380952380952,
+          198.1904761904762,
+          191.66666666666666,
+          195.66666666666666,
+          197.95238095238096,
+          197.23809523809524,
+          199.28571428571428,
+          197.8095238095238,
+          191.23809523809524,
+          196.42857142857142,
+          202.0,
+          194.57142857142858,
+          200.33333333333334,
+          195.95238095238096,
+          193.61904761904762,
+          193.28571428571428,
+          196.9047619047619,
+          195.42857142857142,
+          197.85714285714286,
+          197.28571428571428,
+          193.61904761904762,
+          199.33333333333334,
+          199.95238095238096,
+          196.33333333333334,
+          196.76190476190476,
+          201.47619047619048
+        ]
+      },
+      "isolated_precision_100_trials": {
+        "mean_hz": 196.30761904761906,
+        "commanded_hz": 200,
+        "deficit_hz": 3.692380952380944,
+        "deficit_pct": 1.846190476190472,
+        "se_hz": 0.2702767219016233,
+        "z_vs_theory": 0.8479741557375848
+      },
+      "reference_full_brain": {
+        "mean_hz": 196.75396825396825,
+        "commanded_hz": 200,
+        "deficit_hz": 3.246031746031747,
+        "deficit_pct": 1.6230158730158735,
+        "file": "sugarR.parquet"
+      },
+      "isolated30_vs_reference_welch": {
+        "ours_mean": 196.69841269841268,
+        "ref_mean": 196.75396825396825,
+        "diff": -0.055555555555571345,
+        "se": 0.6932814563837802,
+        "z": -0.08013420097135474,
+        "welch_df": 57.99551037812477,
+        "k": 3,
+        "pass": true,
+        "n_ours": 30,
+        "n_ref": 30
+      },
+      "isolated_all130_vs_reference_welch": {
+        "ours_mean": 196.39780219780218,
+        "ref_mean": 196.75396825396825,
+        "diff": -0.35616605616607444,
+        "se": 0.5423250069785809,
+        "z": -0.6567391353578892,
+        "welch_df": 43.670528560961884,
+        "k": 3,
+        "pass": true,
+        "n_ours": 130,
+        "n_ref": 30
+      }
+    }
+  }
+}
