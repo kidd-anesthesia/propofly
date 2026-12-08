@@ -1,33 +1,25 @@
 {
   "script": "scripts/check_golden.py",
   "gate": false,
-  "tree_state": "dirty",
+  "tree_state": "clean",
   "git_at_start": {
-    "repo_commit": "05e93f3315e080d8b52e34b9d6612a6af18b57a1",
-    "repo_dirty": true,
-    "repo_dirty_files": [
-      "rc/propofly/expected.py",
-      "src/propofly/readout.py",
-      "scripts/check_golden.py"
-    ],
+    "repo_commit": "0faa865cf0f6adb962cdea2441b074ffc067e360",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
     "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
     "submodule_clean": true
   },
   "git_at_write": {
-    "repo_commit": "05e93f3315e080d8b52e34b9d6612a6af18b57a1",
-    "repo_dirty": true,
-    "repo_dirty_files": [
-      "rc/propofly/expected.py",
-      "src/propofly/readout.py",
-      "scripts/check_golden.py"
-    ],
+    "repo_commit": "0faa865cf0f6adb962cdea2441b074ffc067e360",
+    "repo_dirty": false,
+    "repo_dirty_files": [],
     "submodule_commit": "91bdd1e7dcf193f3e7ca5a8933497fcef63b7960",
     "submodule_clean": true
   },
-  "started_at": "2026-12-08T02:56:06+00:00",
-  "written_at": "2026-12-08T02:56:07+00:00",
-  "wall_time_s": 0.545,
-  "peak_rss_mb": 298.9,
+  "started_at": "2026-12-08T03:01:23+00:00",
+  "written_at": "2026-12-08T03:01:24+00:00",
+  "wall_time_s": 0.551,
+  "peak_rss_mb": 310.5,
   "host": {
     "label": "propofly-mac-1",
     "chip": "Apple M4",
