@@ -99,25 +99,30 @@ def host_info():
 
 
 # ---------------------------------------------------------------- git
-def _git(*args):
-    return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout.strip()
+def _git(*args, strip=True):
+    out = subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+    # porcelain status lines start with a meaningful space (" M path"): never strip those
+    return out.strip() if strip else out.rstrip("\n")
 
 
 def git_state():
-    repo_status = _git("-C", str(REPO), "status", "--porcelain", "--untracked-files=all")
-    sub_status = _git("-C", str(SHIU), "status", "--porcelain", "--untracked-files=all")
+    repo_status = _git("-C", str(REPO), "status", "--porcelain", "--untracked-files=all", strip=False)
+    sub_status = _git("-C", str(SHIU), "status", "--porcelain", "--untracked-files=all", strip=False)
     dirty_files = [line[3:] for line in repo_status.splitlines()]
     return {
         "repo_commit": _git("-C", str(REPO), "rev-parse", "HEAD"),
         "repo_dirty": bool(repo_status),
-        "repo_dirty_files": dirty_files[:50],
+        "repo_dirty_files": dirty_files,
         "submodule_commit": _git("-C", str(SHIU), "rev-parse", "HEAD"),
         "submodule_clean": sub_status == "",
     }
 
 
-def _is_clean(state):
-    return not state["repo_dirty"] and state["submodule_clean"]
+def _is_clean(state, own_outputs=()):
+    """Clean = no uncommitted change except files this run itself wrote (own_outputs)."""
+    own = {str(Path(p).resolve().relative_to(REPO)) for p in own_outputs}
+    others = [f for f in state["repo_dirty_files"] if f not in own]
+    return not others and state["submodule_clean"]
 
 
 # ---------------------------------------------------------------- versions
@@ -146,12 +151,17 @@ def start_run(script, gate):
             "_t0": time.perf_counter()}
 
 
-def write_provenance(run, out_path, payload):
+def write_provenance(run, out_path, payload, own_outputs=()):
     """Write the provenance JSON. Re-checks git state; gate results are refused unless the tree
-    was clean at start and at write time, at the same commit."""
+    was clean at start and at write time, at the same commit.
+
+    own_outputs: files this run wrote itself (e.g. a summary CSV or figure). They are the only
+    uncommitted changes allowed at write time; anything else makes the tree dirty.
+    """
     end = git_state()
     start = run["git_at_start"]
-    clean = _is_clean(start) and _is_clean(end) and start["repo_commit"] == end["repo_commit"]
+    clean = (_is_clean(start) and _is_clean(end, own_outputs)
+             and start["repo_commit"] == end["repo_commit"])
     if run["gate"] and not clean:
         raise DirtyTreeError(
             "Refusing to write a gate result: the working tree was not clean and committed for "
@@ -161,6 +171,7 @@ def write_provenance(run, out_path, payload):
         "script": run["script"],
         "gate": run["gate"],
         "tree_state": "clean" if clean else "dirty",
+        "own_outputs": [str(Path(p).resolve().relative_to(REPO)) for p in own_outputs],
         "git_at_start": start,
         "git_at_write": end,
         "started_at": run["started_at"],

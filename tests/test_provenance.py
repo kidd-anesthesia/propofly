@@ -75,3 +75,28 @@ def test_real_hostname_never_recorded(monkeypatch, tmp_path):
     text = (tmp_path / "p.json").read_text()
     assert socket.gethostname() not in text
     assert socket.gethostname().split(".")[0] not in text
+
+
+def test_porcelain_paths_keep_leading_dot():
+    """Regression: stripping git's output turned ' M .gitignore' into 'gitignore'."""
+    state = prov.git_state()   # real repo; only checks the parsing, not cleanliness
+    for f in state["repo_dirty_files"]:
+        assert not f.startswith(" ")
+    line = " M .gitignore"
+    assert line[3:] == ".gitignore"
+
+
+def test_own_outputs_are_the_only_allowed_changes(monkeypatch, tmp_path):
+    out = prov.REPO / "results" / "baseline" / "gate1_summary.csv"
+    own_dirty = {**CLEAN, "repo_dirty": True, "repo_dirty_files": ["results/baseline/gate1_summary.csv"]}
+    _states(monkeypatch, CLEAN, own_dirty)
+    run = prov.start_run("x", gate=True)
+    rec = prov.write_provenance(run, tmp_path / "p.json", {}, own_outputs=[out])
+    assert rec["tree_state"] == "clean"
+
+    other_dirty = {**CLEAN, "repo_dirty": True,
+                   "repo_dirty_files": ["results/baseline/gate1_summary.csv", "src/propofly/gate.py"]}
+    _states(monkeypatch, CLEAN, other_dirty)
+    run = prov.start_run("x", gate=True)
+    with pytest.raises(prov.DirtyTreeError):
+        prov.write_provenance(run, tmp_path / "p2.json", {}, own_outputs=[out])

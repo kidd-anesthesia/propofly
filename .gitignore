@@ -12,3 +12,5 @@ output/
 # os / editor
 .DS_Store
 .vscode/
+# run logs
+logs/

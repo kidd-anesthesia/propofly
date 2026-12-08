@@ -6,6 +6,11 @@ r_poi_hz: [100, 200]
 n_run: 30
 t_run_ms: 1000
 seed_base: 20261301        # distinct from baseline seed_base (20261201); trial i uses seed_base + i
-# Extra, not requested: one long run per rate to pin the deficit precisely against theory.
-precision_run_ms: 100000   # 100 s, 21 neurons
-precision_seed: 20261399
+# Extra, not requested: more trials per rate to pin the deficit precisely against theory.
+# (Was one continuous 100 s run; changed 2026-12-07 to 100 x 1 s trials so each trial can be
+# checkpointed to disk.)
+precision_n_run: 100
+precision_t_run_ms: 1000
+precision_seed_base: 20261401   # trials use 20261401..20261500 (no overlap with the above)
+# Per-trial checkpoints (gitignored); a crash loses at most the trial in progress.
+checkpoint_dir: results/raw/diag_isolated_grn
