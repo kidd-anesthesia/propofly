@@ -1,0 +1,7 @@
+# Baseline reproduction (Prompt 01, Phase 4). Every value explicit; nothing falls back to
+# Shiu's default_params (whose r_poi default is 150 Hz, not what the shipped outputs used).
+connectome: v630
+r_poi_hz: [100, 200]     # Poisson rate onto the 21 sugar GRNs; one experiment per value
+n_run: 30                # trials per rate
+t_run_ms: 1000           # trial duration
+seed_base: 20261201      # trial i uses seed_base + i

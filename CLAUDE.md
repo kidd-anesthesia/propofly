@@ -7,7 +7,7 @@ Purpose: add anesthetic-like perturbations to the Shiu et al. 2024 Drosophila LI
 1. **Never edit `external/Drosophila_brain_model/`.** It is a pinned submodule (commit 91bdd1e). Wrap it; don't patch it. `git -C external/Drosophila_brain_model status` must always be clean.
 2. **Never tune a model parameter to make a result match.** If the baseline doesn't reproduce, STOP and report. Parameters stay as Shiu published them unless Adam approves a change in `docs/decisions.md`.
 3. **Root IDs are int64 in code and strings in YAML/JSON.** Never let pandas or JSON turn them into floats. Assert the dtype after every load.
-4. **One mapping function.** All root ID ↔ Brian index conversion goes through `src/flyanesth/ids.py`. Missing IDs raise; never silently skip, filter, or `.get()` them.
+4. **One mapping function.** All root ID ↔ Brian index conversion goes through `src/propofly/ids.py`. Missing IDs raise; never silently skip, filter, or `.get()` them.
 5. **Readouts are zero-filled.** A neuron that never spikes has rate 0.0 in every trial. It is never missing or NaN.
 6. **No in-place weight mutation across conditions.** Every condition builds its weights from the pristine source array.
 7. **No implicit defaults.** Stimulus rate, trial count, duration, connectome version and seed base are passed explicitly. Always `copy.deepcopy` any params dict, never edit `default_params`.

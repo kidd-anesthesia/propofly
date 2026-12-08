@@ -35,8 +35,8 @@ A repo where (a) the reference model is pinned and untouched, (b) the connectome
 **STOP.** Report the versions installed, the compiler, the submodule commit, and the file tree.
 
 ## Phase 2 — Data integrity (no simulation)
-1. `src/flyanesth/ids.py`: build the root ID ↔ index maps from the completeness CSV (row order = Brian index). Unknown IDs raise `KeyError` and print the offending ID.
-2. `src/flyanesth/data.py`: a loader that asserts int64 dtypes and returns the neuron table plus edge arrays.
+1. `src/propofly/ids.py`: build the root ID ↔ index maps from the completeness CSV (row order = Brian index). Unknown IDs raise `KeyError` and print the offending ID.
+2. `src/propofly/data.py`: a loader that asserts int64 dtypes and returns the neuron table plus edge arrays.
 3. `scripts/verify_data.py` and `tests/test_data_integrity.py` assert, for v630:
    - 127,400 neurons; 14,687,178 edges; 5,886,646 negative and 8,800,532 positive weights; 0 zero weights
    - sum of positive weights = 31,462,331; sum of negative weights = −21,331,308
@@ -50,7 +50,7 @@ A repo where (a) the reference model is pinned and untouched, (b) the connectome
 **STOP.** Report the test results. If any number differs from above, report it and don't adjust the test to match.
 
 ## Phase 3 — Readout verified against Shiu's shipped outputs (no simulation)
-1. `src/flyanesth/readout.py`: `per_trial_rate(spikes_df, flywire_id, n_run, t_run_s) -> np.ndarray` of length `n_run`, zero-filled. Also `summary(...)` → mean, SD, n.
+1. `src/propofly/readout.py`: `per_trial_rate(spikes_df, flywire_id, n_run, t_run_s) -> np.ndarray` of length `n_run`, zero-filled. Also `summary(...)` → mean, SD, n.
 2. `scripts/check_golden.py`: using the shipped `results/example/sugarR_100Hz.parquet` and `sugarR.parquet`, compute:
    - MN9: expect 67.0 ± 6.6 Hz (100 Hz file) and 93.3 ± 3.2 Hz (200 Hz file); SD is population SD (ddof=0) across 30 trials
    - mean sugar GRN rate: expect ≈ 99 Hz and ≈ 197 Hz. This proves the 200 Hz file was **not** made at the code's 150 Hz default.
@@ -61,7 +61,7 @@ A repo where (a) the reference model is pinned and untouched, (b) the connectome
 **STOP.** Report the golden numbers.
 
 ## Phase 4 — Reproduce the baseline (Gate 1)
-1. `src/flyanesth/run.py`: a thin wrapper around Shiu's `run_exp`:
+1. `src/propofly/run.py`: a thin wrapper around Shiu's `run_exp`:
    - deep-copies `default_params`; sets `r_poi`, `n_run`, `t_run` explicitly from config
    - experiment name = `f"{label}__{param_hash[:10]}"`, where the hash covers every param, the connectome version and the submodule commit
    - seeds each trial explicitly (`seed_base + trial_index`) **if** that can be done without editing Shiu's code. If it can't, report how Shiu's code currently seeds and propose an option. Don't patch the submodule.

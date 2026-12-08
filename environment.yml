@@ -1,0 +1,28 @@
+# Propofly environment.
+# Based on external/Drosophila_brain_model/environment.yml (commit 91bdd1e):
+#   python=3.10, brian2=2.5.1, numpy=1.24, jupyter, ipykernel, pandas, joblib, pyarrow
+# Differences from Shiu's file:
+#   - channel: conda-forge only (Shiu lists `defaults` first; Anaconda `defaults` needs a
+#     separate license/ToS and is not used here). See docs/decisions.md.
+#   - added: pytest, pyyaml, scipy, matplotlib (our tests/config/analysis only).
+name: propofly
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - brian2=2.5.1
+  - numpy=1.24
+  - jupyter
+  - ipykernel
+  - pandas
+  - joblib
+  - pyarrow
+  # compatibility pins, taken from Shiu's environment_full.yml (the env that produced his results):
+  #   brian2 2.5.1 imports pkg_resources (removed from recent setuptools) and predates Cython 3.
+  - setuptools=67.7.2   # Shiu: 67.8.0 (not on conda-forge; nearest build)
+  - cython=0.29.33
+  # added for Propofly
+  - pytest
+  - pyyaml
+  - scipy
+  - matplotlib

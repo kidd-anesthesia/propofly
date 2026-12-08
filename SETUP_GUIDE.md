@@ -34,7 +34,7 @@ propofly/
 ├── config/
 │   ├── neurons.yaml           sugar GRN + MN9 root IDs per connectome version (stored as strings)
 │   └── baseline.yaml          rate, trials, duration, connectome version — explicit, no defaults
-├── src/flyanesth/
+├── src/propofly/
 │   ├── ids.py                 the ONLY place root ID ↔ Brian index mapping happens
 │   ├── data.py                load + validate connectome (dtype and count assertions)
 │   ├── readout.py             per-trial MN9 rate, zero-filled

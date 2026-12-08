@@ -1,0 +1,3 @@
+[submodule "external/Drosophila_brain_model"]
+	path = external/Drosophila_brain_model
+	url = https://github.com/philshiu/Drosophila_brain_model
