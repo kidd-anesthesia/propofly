@@ -1,0 +1,11 @@
+# Diagnostic (requested by Adam 2026-12-07, before the Phase 4 pilot): the 21 sugar GRNs
+# simulated ISOLATED (Shiu's neuron model + Shiu's poi() Poisson input, no synapses at all).
+# Report only; nothing is changed based on it. Every value explicit.
+connectome: v630           # only used to look up the 21 GRN IDs
+r_poi_hz: [100, 200]
+n_run: 30
+t_run_ms: 1000
+seed_base: 20261301        # distinct from baseline seed_base (20261201); trial i uses seed_base + i
+# Extra, not requested: one long run per rate to pin the deficit precisely against theory.
+precision_run_ms: 100000   # 100 s, 21 neurons
+precision_seed: 20261399
